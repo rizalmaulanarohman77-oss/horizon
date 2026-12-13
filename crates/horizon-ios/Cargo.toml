@@ -11,9 +11,9 @@ crate-type = ["staticlib"]
 
 [dependencies]
 # Reference the core Horizon client crates from the horizon-rust/horizon workspace:
-# horizon-client = { path = "../horizon-client" }
-# horizon-client-core = { path = "../horizon-client-core" }
-# horizon-client-render = { path = "../horizon-client-render" }
-# horizon-client-input = { path = "../horizon-client-input" }
-# winit = { path = "../../third_party/winit" }
+horizon-client = { path = "../horizon-client" }
+ horizon-client-core = { path = "../horizon-client-core" }
+ horizon-client-render = { path = "../horizon-client-render" }
+ horizon-client-input = { path = "../horizon-client-input" }
+ winit = { path = "../../third_party/winit" }
 log = "0.4"
