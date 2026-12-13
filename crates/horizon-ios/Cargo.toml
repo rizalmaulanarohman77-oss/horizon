@@ -1,0 +1,19 @@
+[package]
+name = "horizon-ios"
+version = "1.0.1"
+edition = "2021"
+license = "MIT"
+description = "iOS (aarch64-apple-ios) platform host for Horizon"
+
+[lib]
+name = "horizon_ios"
+crate-type = ["staticlib"]
+
+[dependencies]
+# Reference the core Horizon client crates from the horizon-rust/horizon workspace:
+# horizon-client = { path = "../horizon-client" }
+# horizon-client-core = { path = "../horizon-client-core" }
+# horizon-client-render = { path = "../horizon-client-render" }
+# horizon-client-input = { path = "../horizon-client-input" }
+# winit = { path = "../../third_party/winit" }
+log = "0.4"
