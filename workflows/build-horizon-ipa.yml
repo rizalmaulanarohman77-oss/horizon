@@ -1,0 +1,31 @@
+name: Build Horizon iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, ios-port ]
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Horizon Source
+        uses: actions/checkout@v4
+
+      - name: Install Rust & iOS Target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+
+      - name: Build & Package Unsigned IPA
+        env:
+          IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+        run: |
+          chmod +x scripts/build_horizon_ipa.sh
+          ./scripts/build_horizon_ipa.sh
+
+      - name: Upload Horizon IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Horizon-iOS-v1.0.1-arm64.ipa
+          path: dist/Horizon-iOS-v1.0.1-arm64.ipa
