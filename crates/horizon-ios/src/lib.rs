@@ -35,5 +35,5 @@ pub unsafe extern "C" fn horizon_ios_init_paths(
 #[no_mangle]
 pub extern "C" fn horizon_ios_main() {
     // Invoke Horizon's winit-based client entry point here once linked in the workspace:
-    // horizon_client::run_ios();
+     horizon_client::run_ios();
 }
